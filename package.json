@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "body-parser": "^1.20.2",
+    "dotenv": "^17.2.2",
     "express": "^4.18.2",
     "mongodb": "^5.7.0",
     "mongoose": "^7.4.1",
@@ -12,7 +13,15 @@
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seed-data.js",
+    "setup": "node setup-local-mongodb.js",
+    "test": "node test/health-check.js",
+    "test:ci": "node test/health-check.js && echo '✅ All health checks passed!'",
+    "deploy:railway": "echo '🚀 Deploying to Railway...' && echo 'Visit: https://railway.app'",
+    "deploy:heroku": "echo '🚀 Deploying to Heroku...' && echo 'Run: heroku create your-app-name'",
+    "deploy:render": "echo '🚀 Deploying to Render...' && echo 'Visit: https://render.com'"
   },
   "author": "",
   "license": "ISC",
